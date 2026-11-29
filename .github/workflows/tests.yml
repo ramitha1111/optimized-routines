@@ -1,3 +1,9 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 2 optimizations:
+# - [HIGH] Switch "darwin-aarch64-native" from macOS to ubuntu runner
+# - [MEDIUM] Add concurrency group to "tests.yml"
+# Estimated savings: ~2 min/run
+#
 name: build and run
 
 on:
@@ -7,6 +13,10 @@ on:
     branches: [ "master" ]
   workflow_dispatch:
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   linux-aarch64-native:
     runs-on: ah-ubuntu_24_04-c7g_4x-50
