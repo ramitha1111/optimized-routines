@@ -10,6 +10,7 @@ on:
 jobs:
   linux-aarch64-native:
     runs-on: ah-ubuntu_24_04-c7g_4x-50
+    timeout-minutes: 20
     strategy:
       matrix:
         compiler: ["gcc-16", "clang-22"]
@@ -41,6 +42,7 @@ jobs:
 
   linux-x86-64-cross:
     runs-on: ubuntu-26.04
+    timeout-minutes: 20
     strategy:
       matrix:
         compiler: ["aarch64-linux-gnu-gcc"]
@@ -64,6 +66,7 @@ jobs:
 
   darwin-aarch64-native:
     runs-on: macos-15
+    timeout-minutes: 20
     strategy:
       matrix:
         compiler: ["gcc-14", "clang"]
@@ -83,6 +86,7 @@ jobs:
 
   windows-x86-64-cross:
     runs-on: windows-latest
+    timeout-minutes: 20
     strategy:
       matrix:
         include:
